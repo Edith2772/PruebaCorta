@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+--><html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Prueba Corta</title>
+    </head>
+    <body>
+
+        <h2>Formulario</h2>
+
+        <label>Nombre:</label>
+        <input type="text" id="nombre">
+        <br><br>
+
+        <label>Edad:</label>
+        <input type="number" id="edad">
+        <br><br>
+
+        <button onclick="inicio()">Enviar</button>
+        <p id="mensaje"></p>
+
+        <script>
+            function datos(nombre, edad, callback) {
+
+                if (nombre === "" || edad === "") {
+                    document.getElementById("mensaje").innerHTML = "Tiene completar todos los campos";
+                    document.getElementById("mensaje").style.color = "red";
+                } else {
+                    callback(nombre, edad);
+                }
+            }
+
+            function validar(edad) {
+
+                return new Promise(function (resolve, reject) {
+                    setTimeout(function () {
+
+                        if (edad > 0) {
+                            resolve("La edad es valida");
+                        } else {
+                            reject("La edad no es valida");
+                        }
+
+                    }, 3000);
+
+                });
+            }
+
+            async function iniciar(nombre, edad) {
+
+                let mensaje = document.getElementById("mensaje");
+
+                try {
+
+                    mensaje.innerHTML = "Procesando su informacion....";
+                    mensaje.style.color = "black";
+
+                    let resultado = await validar(edad);
+
+                    if (edad >= 18) {
+                        mensaje.innerHTML = nombre + " es mayor de edad";
+                        mensaje.style.color = "green";
+                    } else {
+                        mensaje.innerHTML = nombre + " es menor de edad";
+                        mensaje.style.color = "red";
+                    }
+
+                } catch (error) {
+
+                    mensaje.innerHTML = error;
+                    mensaje.style.color = "red";
+                }
+            }
+
+            function inicio() {
+
+                let nombre = document.getElementById("nombre").value;
+                let edad = document.getElementById("edad").value;
+                datos(nombre, edad, iniciar);
+            }
+
+        </script>
+
+    </body>
+</html>
